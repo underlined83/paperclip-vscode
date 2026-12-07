@@ -1,0 +1,83 @@
+{
+  "name": "paperclip-vscode",
+  "displayName": "Paperclip",
+  "description": "Connect VS Code workspaces to a local Paperclip instance.",
+  "version": "0.1.0",
+  "publisher": "underlined83",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/underlined83/paperclip-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "paperclip.openDashboard",
+        "title": "Paperclip: Open Dashboard"
+      },
+      {
+        "command": "paperclip.startAndOpen",
+        "title": "Paperclip: Start and Open Dashboard"
+      },
+      {
+        "command": "paperclip.bindWorkspace",
+        "title": "Paperclip: Bind Current Workspace"
+      },
+      {
+        "command": "paperclip.createTask",
+        "title": "Paperclip: Create Task"
+      },
+      {
+        "command": "paperclip.showStatus",
+        "title": "Paperclip: Show Status"
+      }
+    ],
+    "configuration": {
+      "title": "Paperclip",
+      "properties": {
+        "paperclip.baseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3100",
+          "description": "Base URL of the local Paperclip instance."
+        },
+        "paperclip.cliPath": {
+          "type": "string",
+          "default": "paperclipai",
+          "description": "Paperclip CLI executable used by the start command."
+        },
+        "paperclip.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start Paperclip automatically when the extension activates."
+        },
+        "paperclip.pollIntervalSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 5,
+          "description": "Seconds between Paperclip health checks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.7.0"
+  }
+}
